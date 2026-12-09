@@ -36,7 +36,8 @@ Errors can use FastAPI's default `{"detail": "message"}`: the frontend shows tha
 ## CORS: the usual cause of "Failed to fetch"
 - Allow your frontend origins exactly: the Render site URL (e.g. `https://bloomspace.onrender.com`, no trailing slash) and `http://localhost:5173`.
 - Allow headers `Authorization` and `Content-Type`, and all the methods you use.
-- The frontend sends **no cookies** by default. If you use `allow_origins=["*"]`, do not enable `allow_credentials`. If you do want cookie sessions, tell the frontend to set `VITE_API_CREDENTIALS=true` and list exact origins.
+- The frontend **sends cookies** with every request (`credentials: "include"`). So the backend must use `allow_credentials=True` together with the exact origins above (never `*`). If your backend uses `*` and a token instead, the frontend can switch this off with `VITE_API_CREDENTIALS=false`.
+- On https, a login cookie sent between two different Render addresses is "cross-site". It needs `samesite="none"` and `secure=True`, otherwise the browser will not send it back. Safari also blocks cross-site cookies, so the most reliable fix is a custom domain where both sides share a parent (for example `app.yourdomain.com` and `api.yourdomain.com`).
 - Add a catch-all exception handler so unexpected 500 errors still carry CORS headers. Otherwise the browser reports them as "Failed to fetch".
 
 ## Render notes for the backend

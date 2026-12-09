@@ -8,9 +8,10 @@
 // Set VITE_API_URL in .env (local) and in Render's Environment tab (live).
 const BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
-// Only turn this on if your backend uses cookies for login.
-// It needs the backend to allow credentials AND list your exact site URL in CORS.
-const USE_COOKIES = import.meta.env.VITE_API_CREDENTIALS === "true";
+// Cookies are sent by default, because the login cookie needs them.
+// The backend must list your exact site URL in CORS and allow credentials.
+// Set VITE_API_CREDENTIALS=false only if your backend allows every origin (*) and logs in by token.
+const USE_COOKIES = import.meta.env.VITE_API_CREDENTIALS !== "false";
 
 const REQUEST_TIMEOUT_MS = 30000; // wait up to 30s for each attempt
 const RETRY_DELAYS_MS = [3000, 6000, 10000]; // pauses before retry 1, 2, 3

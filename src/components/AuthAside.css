@@ -1,0 +1,28 @@
+.aside {
+  position: relative; overflow: hidden;
+  display: none; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: clamp(32px, 4vw, 56px);
+  background:
+    radial-gradient(90% 70% at 20% 0%, var(--accent-soft), transparent 70%),
+    var(--bg-2);
+  border-right: 1px solid var(--line);
+}
+@media (min-width: 960px) { .aside { display: flex; position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; } }
+
+.aside-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 20px var(--font-display); text-decoration: none; }
+.aside-brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--accent); }
+
+.aside-net { width: min(100%, 420px); align-self: center; overflow: visible; }
+.aside-node line {
+  stroke: var(--c); stroke-width: 2; opacity: .55; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: aside-draw 1s var(--ease) both; animation-delay: calc(.2s + var(--i) * .1s);
+}
+.aside-node .dot { fill: var(--c); animation: aside-pop .6s var(--ease) both; animation-delay: calc(.7s + var(--i) * .1s); transform-box: fill-box; transform-origin: center; }
+.aside-node .halo { fill: var(--c); opacity: .14; animation: aside-breathe 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * .6s); transform-box: fill-box; transform-origin: center; }
+.hub-ring { fill: var(--panel); stroke: var(--accent); stroke-opacity: .6; stroke-width: 2; filter: drop-shadow(0 0 18px var(--accent-soft)); }
+@keyframes aside-draw { to { stroke-dashoffset: 0; } }
+@keyframes aside-pop { from { transform: scale(0); } }
+@keyframes aside-breathe { 50% { transform: scale(1.35); opacity: .05; } }
+
+.aside-copy h2 { font: 700 clamp(26px, 2.6vw, 36px)/1.1 var(--font-display); letter-spacing: -0.025em; margin: 0 0 12px; max-width: 16ch; }
+.aside-copy p { margin: 0; color: var(--mute); max-width: 40ch; line-height: 1.6; }

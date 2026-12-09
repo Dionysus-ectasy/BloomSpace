@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import "./Signup.css";
 import "./AuthExtras.css";
 import { api } from "../lib/api";
@@ -25,6 +26,33 @@ function passwordProblem(pw) {
   return "";
 }
 
+// Slides each step in and out
+function StepFx({ children }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 22 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -22 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+// 0 to 4, only used to draw the strength bar. The real rule stays in passwordProblem().
+function strengthOf(pw) {
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Za-z]/.test(pw) && /\d/.test(pw)) score++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+  if (pw.length >= 12 || /[^A-Za-z0-9]/.test(pw)) score++;
+  return pw ? Math.max(1, score) : 0;
+}
+const STRENGTH_LABEL = ["", "Weak", "Okay", "Good", "Strong"];
+
+const STEP_NAMES = ["Details", "Access code", "Workspace"];
+
 export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail = "" }) {
   // resumeEmail: someone who logged in but never verified their email lands on the code step.
   const [step, setStep] = useState(resumeEmail ? 2 : 1);
@@ -47,6 +75,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [googleHint, setGoogleHint] = useState("");
 
   const progress = step === 1 ? "33%" : step === 2 ? "66%" : "100%";
 
@@ -61,6 +90,11 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
   useEffect(() => {
     if (step === 2) codeRefs.current[0]?.focus();
   }, [step]);
+
+  // Errors appear at the top of the form: bring them into view
+  useEffect(() => {
+    if (error) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [error]);
 
   const clearMessages = () => {
     setError("");
@@ -293,16 +327,24 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
 
   return (
     <>
-      <div className="bloom-steps">
-        <span className={step >= 1 ? "step active" : "step"}>1 &nbsp; Details</span>
-        <span className={step >= 2 ? "step active" : "step"}>2 &nbsp; Access code</span>
-        <span className={step >= 3 ? "step active" : "step"}>3 &nbsp; Workspace</span>
-        <span className="percent">{progress}</span>
-      </div>
-
-      <div className="progress-bar">
-        <div className="progress-fill" style={{ width: progress }}></div>
-      </div>
+      <ol className="stepper" aria-label="Sign up progress">
+        {STEP_NAMES.map((label, i) => {
+          const n = i + 1;
+          const state = step > n ? "done" : step === n ? "current" : "todo";
+          return (
+            <li key={label} className={`stepper-item ${state}`} aria-current={step === n ? "step" : undefined}>
+              <span className="stepper-dot">
+                {step > n ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                ) : (
+                  n
+                )}
+              </span>
+              <span className="stepper-label">{label}</span>
+            </li>
+          );
+        })}
+      </ol>
 
       {error && (
         <p role="alert" className="auth-msg auth-msg-error">
@@ -316,8 +358,9 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
       )}
 
       {/* STEP 1 */}
+      <AnimatePresence mode="wait" initial={false}>
       {step === 1 && (
-        <>
+        <StepFx key="s1">
           <h1 className="bloom-title">Step into the studio</h1>
 
           <p className="bloom-subtitle">
@@ -327,7 +370,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
           <form onSubmit={handleStep1}>
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="su-name">FULL NAME</label>
+                <label htmlFor="su-name">Full name</label>
                 <input
                   id="su-name"
                   type="text"
@@ -340,7 +383,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
               </div>
 
               <div className="form-group">
-                <label htmlFor="su-email">EMAIL</label>
+                <label htmlFor="su-email">Email</label>
                 <input
                   id="su-email"
                   type="email"
@@ -355,7 +398,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
 
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="su-pass">PASSWORD</label>
+                <label htmlFor="su-pass">Password</label>
                 <div className="pass-wrap">
                   <input
                     id="su-pass"
@@ -374,10 +417,16 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                     {showPassword ? "Hide" : "Show"}
                   </button>
                 </div>
+                {password && (
+                  <div className={`strength s${strengthOf(password)}`} aria-live="polite">
+                    <div className="strength-bar"><i></i><i></i><i></i><i></i></div>
+                    <span>{STRENGTH_LABEL[strengthOf(password)]}</span>
+                  </div>
+                )}
               </div>
 
               <div className="form-group">
-                <label htmlFor="su-confirm">CONFIRM PASSWORD</label>
+                <label htmlFor="su-confirm">Confirm password</label>
                 <input
                   id="su-confirm"
                   type={showPassword ? "text" : "password"}
@@ -390,14 +439,23 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
               </div>
             </div>
 
-            <label className="section-label">CAREER TRACK (SELECT ONE)</label>
+            <label className="section-label">Choose your career track</label>
 
             <div className="track-grid">
               {tracks.map((t) => (
                 <div
                   key={t.id}
                   className={`track-card ${track === t.id ? "selected" : ""}`}
+                  role="radio"
+                  aria-checked={track === t.id}
+                  tabIndex={0}
                   onClick={() => setTrack(t.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setTrack(t.id);
+                    }
+                  }}
                 >
                   <h3>{t.title}</h3>
                   <p>{t.desc}</p>
@@ -427,7 +485,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
             </div>
 
             <button type="submit" className="continue-btn" disabled={loading}>
-              {loading ? "Creating account..." : "Continue →"}
+              {loading ? "Creating your account…" : "Continue"}
             </button>
           </form>
 
@@ -441,10 +499,16 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                 text="signup_with"
                 locked={!agreed || loading}
                 onLockedClick={() =>
-                  !loading && setError("Please agree to the terms and privacy policy first.")
+                  !loading && setGoogleHint("Please tick the terms and privacy box above first.")
                 }
                 onCredential={handleGoogle}
               />
+
+              {googleHint && !agreed && (
+                <p role="alert" className="auth-msg auth-msg-error auth-center">
+                  {googleHint}
+                </p>
+              )}
               <p className="auth-hint">
                 With Google you don't need a password. We'll still email you a code to verify.
               </p>
@@ -457,12 +521,12 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
               Log in
             </span>
           </p>
-        </>
+        </StepFx>
       )}
 
       {/* STEP 2 */}
       {step === 2 && (
-        <>
+        <StepFx key="s2">
           <h1 className="bloom-title">Enter your access code</h1>
 
           <p className="bloom-subtitle">
@@ -485,7 +549,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                   onFocus={(e) => e.target.select()}
                   onChange={(e) => handleCodeChange(i, e.target.value)}
                   onKeyDown={(e) => handleCodeKeyDown(i, e)}
-                  className="code-input"
+                  className={digit ? "code-input filled" : "code-input"}
                 />
               ))}
             </div>
@@ -511,20 +575,20 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                   setStep(1);
                 }}
               >
-                ← Back
+                Back
               </button>
 
               <button type="submit" className="continue-btn flex-1" disabled={loading}>
-                {loading ? "Verifying..." : "Verify →"}
+                {loading ? "Verifying…" : "Verify"}
               </button>
             </div>
           </form>
-        </>
+        </StepFx>
       )}
 
       {/* STEP 3 */}
       {step === 3 && (
-        <>
+        <StepFx key="s3">
           <h1 className="bloom-title">Create your workspace</h1>
 
           <p className="bloom-subtitle">
@@ -533,7 +597,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
 
           <form onSubmit={handleStep3}>
             <div className="form-group full">
-              <label htmlFor="su-workspace">WORKSPACE NAME</label>
+              <label htmlFor="su-workspace">Workspace name</label>
               <input
                 id="su-workspace"
                 type="text"
@@ -544,7 +608,7 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
               />
             </div>
 
-            <label className="section-label">WHAT'S YOUR MAIN GOAL?</label>
+            <label className="section-label">What's your main goal?</label>
 
             <div className="goal-list">
               {["Learn new skills", "Build a portfolio", "Get a job / Internship", "Manage a team"].map(
@@ -552,7 +616,16 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                   <div
                     key={g}
                     className={`goal-card ${goal === g ? "selected" : ""}`}
+                    role="radio"
+                    aria-checked={goal === g}
+                    tabIndex={0}
                     onClick={() => setGoal(g)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setGoal(g);
+                      }
+                    }}
                   >
                     <span>{g}</span>
                     <span className="radio-dot">{goal === g ? "●" : "○"}</span>
@@ -576,16 +649,17 @@ export default function Signup({ onSwitchToLogin, onSignupSuccess, resumeEmail =
                   setStep(2);
                 }}
               >
-                ← Back
+                Back
               </button>
 
               <button type="submit" className="continue-btn flex-1" disabled={loading}>
-                {loading ? "Creating workspace..." : "Enter Studio →"}
+                {loading ? "Creating your workspace…" : "Enter studio"}
               </button>
             </div>
           </form>
-        </>
+        </StepFx>
       )}
+      </AnimatePresence>
     </>
   );
 }

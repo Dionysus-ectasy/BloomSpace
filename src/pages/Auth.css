@@ -1,41 +1,33 @@
 .auth-page {
-  min-height: 100vh;
-  background: #f6f4ff;
-  display: flex;
-  justify-content: center;
-  padding: 40px 16px;
-  font-family: Inter, Arial, sans-serif;
-  box-sizing: border-box;
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
 }
-.auth-wrap { width: 100%; max-width: 460px; }
-.auth-logo {
-  font-size: 20px;
-  font-weight: 800;
-  color: #5b4bc4;
-  margin-bottom: 24px;
-}
+@media (min-width: 960px) { .auth-page { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 
-/* THE ONLY TAB - 1 TIME */
+.auth-main { display: flex; flex-direction: column; padding: 20px clamp(16px, 4vw, 48px) 48px; min-width: 0; }
+.auth-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(16px, 5vh, 48px); }
+.auth-logo { display: inline-flex; align-items: center; gap: 10px; font: 700 19px var(--font-display); text-decoration: none; }
+.auth-logo i { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 16px var(--accent); }
+@media (min-width: 960px) { .auth-logo { visibility: hidden; } }
+
+.auth-wrap { width: 100%; max-width: 460px; margin: 0 auto; transition: max-width .45s var(--ease); }
+.auth-wrap.wide { max-width: 600px; }
+
+/* Tabs with a sliding pill */
 .auth-tabs {
-  display: flex;
-  background: #e9e4ff;
-  border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 20px;
+  display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 18px;
+  border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line);
 }
 .auth-tabs button {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 10px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #6f6f80;
-  cursor: pointer;
+  position: relative; border: 0; background: transparent; padding: 11px; border-radius: 10px;
+  font: 600 14px var(--font-body); color: var(--mute); cursor: pointer; transition: color .2s;
 }
-.auth-tabs button.active {
-  background: #fff;
-  color: #1a1a26;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+.auth-tabs button.active { color: var(--ink); }
+.tab-pill { position: absolute; inset: 0; border-radius: 10px; background: var(--panel); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.tab-label { position: relative; }
+
+.auth-card {
+  padding: clamp(22px, 4vw, 36px); border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
 }
