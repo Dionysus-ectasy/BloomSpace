@@ -1,23 +1,40 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { tracks } from "../data/tracks.js";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 import TrackIcon from "../components/TrackIcon.jsx";
 import "./TrackOverview.css";
 
-// A person can be a plain name, or an object when you have more details:
-// { name: "Edith Jumbo", role: "Data lead", bio: "One line.", link: "https://...", photo: importedImage }
+// A person can be a plain name, or an object with more details:
+// { name, role, bio, link, photo }  (everything except name is optional)
+function initials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
+
 function Person({ person }) {
-  if (typeof person === "string") return <li>{person}</li>;
+  const p = typeof person === "string" ? { name: person } : person;
 
   return (
     <li className="to-person">
-      {person.photo && <img className="to-photo" src={person.photo} alt="" />}
+      {p.photo ? (
+        <img className="to-photo" src={p.photo} alt={p.name} loading="lazy" width="96" height="96" />
+      ) : (
+        <span className="to-photo to-initials" aria-hidden="true">
+          {initials(p.name)}
+        </span>
+      )}
 
-      <div>
-        <b>{person.name}</b>
-        {person.role && <small>{person.role}</small>}
-        {person.bio && <small>{person.bio}</small>}
-        {person.link && (
-          <a href={person.link} target="_blank" rel="noreferrer">
-            View profile
+      <div className="to-person-body">
+        <b>{p.name}</b>
+        {p.role && <span className="to-role">{p.role}</span>}
+        {p.bio && <p className="to-bio">{p.bio}</p>}
+        {p.link && (
+          <a className="to-link" href={p.link} target="_blank" rel="noreferrer">
+            View LinkedIn profile
           </a>
         )}
       </div>
@@ -63,11 +80,19 @@ function Section({ heading, content, kind }) {
     );
   }
 
+  const calm = useReducedMotion();
+
   return (
-    <section className="to-sec">
+    <motion.section
+      className="to-sec"
+      initial={calm ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
       <h2>{heading}</h2>
       <div>{body}</div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -80,11 +105,19 @@ export default function TrackOverview({ trackKey }) {
   return (
     <div className="wrap to-page" style={{ "--c": track.color }}>
       <nav className="to-nav">
-        <a href="#">Intern-Net</a>
-        <span>{track.name}</span>
+        <a href="#" className="to-back">
+          <span aria-hidden="true">‹</span> Intern-Net
+        </a>
+        <span className="to-nav-name">{track.name}</span>
+        <ThemeToggle />
       </nav>
 
-      <header className="to-hero">
+      <motion.header
+        className="to-hero"
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
         <svg className="to-icon" viewBox="-24 -24 48 48" aria-hidden="true">
           <g>
             <TrackIcon type={track.icon} />
@@ -93,7 +126,7 @@ export default function TrackOverview({ trackKey }) {
 
         <h1>{track.name}</h1>
         <p className="to-lead">{track.short}</p>
-      </header>
+      </motion.header>
 
       {track.sections.map(([heading, content, kind]) => (
         <Section key={heading} heading={heading} content={content} kind={kind} />

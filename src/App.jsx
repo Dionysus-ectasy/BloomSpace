@@ -1,5 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 import Home from "./pages/Home.jsx";
 import Waitlist from "./pages/Waitlist.jsx";
@@ -64,21 +65,34 @@ function AppContent() {
           role="status"
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
+            bottom: 16,
+            left: "50%",
+            transform: "translateX(-50%)",
             zIndex: 9999,
-            padding: "8px 12px",
+            maxWidth: "calc(100% - 32px)",
+            padding: "10px 16px",
+            borderRadius: 999,
             textAlign: "center",
             fontSize: 13,
             background: "#fef3c7",
             color: "#92400e",
+            boxShadow: "0 4px 18px rgba(0,0,0,.25)",
           }}
         >
           Waking up the server. The first request can take up to a minute, thanks for waiting.
         </div>
       )}
-      {page}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={hash.split("?")[0].toLowerCase()}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {page}
+        </motion.div>
+      </AnimatePresence>
     </>
   );
 }

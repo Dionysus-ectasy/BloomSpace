@@ -5,6 +5,42 @@ import backendImage from "../images/backend.jpg";
 import frontendImage from "../images/frontend.jpg";
 import BloomspaceImage from "../images/Bloomspace.jpg";
 
+// Team photos: square, face-centred, about 30 KB each, in src/images/people/
+import divinePhoto from "../images/people/divine.jpg";
+import favourPhoto from "../images/people/favour.jpg";
+import edithPhoto from "../images/people/edith.jpg";
+import gloriaPhoto from "../images/people/gloria.jpg";
+import penielPhoto from "../images/people/peniel.jpg";
+import soprinyePhoto from "../images/people/soprinye.jpg";
+import rhemaPhoto from "../images/people/rhema.jpg";
+import miraclePhoto from "../images/people/miracle.jpg";
+import prosperPhoto from "../images/people/prosper.jpg";
+import josephPhoto from "../images/people/joseph.jpg";
+
+
+
+// ---------------------------------------------------------------
+// People. A person can have: name, role, bio, link (LinkedIn), photo.
+// Everything except name is optional: with no photo a coloured
+// initials circle is shown, with no bio or link those are left out.
+// To add someone: copy one block below and fill it in.
+// ---------------------------------------------------------------
+const divine = {
+  name: "Divine Okezie",
+  role: "Founder & Co-Lead",
+  bio: "Founder of BloomSpace and co-lead of the Cybersecurity track. A data analyst with an Electrical and Electronics Engineering background (Power BI, Excel), bringing the same care for clean, trustworthy data to keeping Intern-Net safe.",
+  link: "https://www.linkedin.com/in/divinenwaoha",
+  photo: divinePhoto,
+};
+
+const favour = {
+  name: "Favour Chukwukelu",
+  role: "Track Lead & Co-Founder",
+  bio: "Cybersecurity analyst who led everything security on Intern-Net and wrote the Terms and Conditions for the site. Co-founder of BloomSpace and lead of the Cybersecurity track.",
+  link: "https://www.linkedin.com/in/favour-chukwukelu-7b682720a",
+  photo: favourPhoto,
+};
+
 export const tracks = {
   cyber: {
     name: "Cybersecurity",
@@ -20,7 +56,10 @@ export const tracks = {
       "A security checklist the developers tick off item by item",
       "A short student-data privacy note",
     ],
-    people: ["Divine Okezie", "Favour Chukwukelu"],
+    people: [
+      favour,
+      divine,
+    ],
     sections: [
       [
         "Why this track exists",
@@ -77,7 +116,21 @@ export const tracks = {
       "KPI definitions: completion rate, pass rate, on-time submissions and more",
       "Messy practice datasets, with answer keys, for intern tasks",
     ],
-    people: ["Edith Jumbo", "Gloria", "Kelvin"],
+    people: [
+      {
+        name: "Edith Jumbo",
+        role: "Track Lead",
+        bio: "Data analyst on Intern-Net. Collected, cleaned and transformed the survey data, then built the one-page Power BI dashboard that communicates the insights, connected in real time.",
+        photo: edithPhoto,
+      },
+      {
+        name: "Madu Glory Nkeiruka",
+        role: "Co-Lead",
+        bio: "Helped build the employer survey dashboard.",
+        photo: gloriaPhoto,
+      },
+      { name: "Kelvin", role: "Contributor" },
+    ],
     sections: [
       [
         "Why this track exists",
@@ -137,7 +190,20 @@ export const tracks = {
       "Wireframes, hi-fi screens and a clickable prototype",
       "Locked, empty and waiting states that tell students what to do next",
     ],
-    people: ["Soprinye Jamaica", "Tamunomiepiri-ibi Peniel"],
+    people: [
+      {
+        name: "Tamunomiepiri-ibi Peniel",
+        role: "Product Lead",
+        bio: "Built most of the designs and the prototype.",
+        photo: penielPhoto,
+      },
+      {
+        name: "Soprinye Jamaica",
+        role: "Co-Lead",
+        bio: "Helped with the low-fidelity wireframes.",
+        photo: soprinyePhoto,
+      },
+    ],
     sections: [
       [
         "Why this track exists",
@@ -198,7 +264,22 @@ export const tracks = {
       "Weekly tasks, submissions, review scores and reliability",
       "An API contract the frontend can build against",
     ],
-    people: ["Rhema Pollyn", "Joseph Hart"],
+    people: [
+      {
+        name: "Joseph Hart",
+        role: "Backend Lead",
+        bio: "The driving force behind our backend architecture. Known for relentless work ethic and turning complex requirements into a rock-solid system from the ground up.",
+        photo: josephPhoto,
+        // photo: add one later (import it above, then write photo: josephPhoto)
+      },
+      {
+        name: "Rhema Pollyn",
+        role: "Backend Developer",
+        bio: "Responsible for developing and managing the server-side architecture, APIs, database integration, and core functionalities that power the platform.",
+        link: "https://www.linkedin.com/in/rhema-pollyn-345b623b5",
+        photo: rhemaPhoto,
+      },
+    ],
     sections: [
       [
         "Why this track exists",
@@ -251,7 +332,10 @@ export const tracks = {
       "Reusable components such as buttons, cards, progress bars and star ratings",
       "Mock data first, so work never waits on the backend",
     ],
-    people: ["Miracle Omole",  "Prosper Momoh"],
+    people: [
+      { name: "Prosper Momoh", role: "Track Lead", photo: prosperPhoto },
+      { name: "Miracle Omole", role: "Frontend Developer", photo: miraclePhoto },
+    ],
     sections: [
       [
         "Why this track exists",
@@ -308,7 +392,10 @@ export const tracks = {
       "One product, built in parallel against shared agreements",
       "A mission: let students practise real work before their first job",
     ],
-    people: ["Founders — names to be added"],
+    people: [
+      { ...divine, role: "Founder" },
+      { ...favour, role: "Co-Founder" },
+    ],
     sections: [
       [
         "Our story",

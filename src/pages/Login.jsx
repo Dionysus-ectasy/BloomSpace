@@ -112,7 +112,7 @@ export default function Login({ onSwitchToSignup, onLoginSuccess, onNeedVerifica
       )}
 
       <form onSubmit={handleLogin} className="login-form" autoComplete="off">
-        <label className="login-label">EMAIL OR USERNAME</label>
+        <label className="login-label">Email or username</label>
 
         <input
           className="login-input"
@@ -124,7 +124,7 @@ export default function Login({ onSwitchToSignup, onLoginSuccess, onNeedVerifica
           required
         />
 
-        <label className="login-label">PASSWORD</label>
+        <label className="login-label">Password</label>
 
         <div className="login-pass-wrap">
           <input
@@ -146,7 +146,7 @@ export default function Login({ onSwitchToSignup, onLoginSuccess, onNeedVerifica
           </button>
         </div>
 
-        <label className="login-label">INVITE CODE</label>
+        <label className="login-label">Invite code</label>
 
         <input
           className="login-input"
@@ -158,7 +158,7 @@ export default function Login({ onSwitchToSignup, onLoginSuccess, onNeedVerifica
         />
 
         <button type="submit" className="login-btn" disabled={loading}>
-          {loading ? "Signing in..." : "Log in →"}
+          {loading ? "Signing in…" : "Log in"}
         </button>
       </form>
 

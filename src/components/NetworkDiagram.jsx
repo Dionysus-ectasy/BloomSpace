@@ -39,7 +39,7 @@ export default function NetworkDiagram() {
           </clipPath>
         </defs>
 
-        {Object.entries(tracks).map(([key, track]) => {
+        {Object.entries(tracks).map(([key, track], index) => {
           const [x1, y1] = point(track.angle, 104);
           const [x2, y2] = point(track.angle, R - 42);
           const [nx, ny] = point(track.angle, R);
@@ -54,7 +54,7 @@ export default function NetworkDiagram() {
             <g
               key={key}
               className={`network-node ${active === key ? "on" : ""}`}
-              style={{ "--c": track.color }}
+              style={{ "--c": track.color, "--i": index }}
               tabIndex="0"
               role="link"
               aria-label={track.name}
@@ -74,6 +74,7 @@ export default function NetworkDiagram() {
             >
               <line
                 className="ln"
+                pathLength="1"
                 x1={x1}
                 y1={y1}
                 x2={x2}
@@ -143,8 +144,8 @@ export default function NetworkDiagram() {
             cx={CX}
             cy={CY}
             r="100"
-            fill="var(--bg)"
-            stroke="#5b5ef0"
+            fill="var(--panel)"
+            stroke="var(--accent)"
             strokeOpacity=".5"
             strokeWidth="2"
           />

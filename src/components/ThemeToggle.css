@@ -1,0 +1,18 @@
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .sun, .theme-toggle .moon { transition: opacity .25s, transform .4s cubic-bezier(.3,1.4,.5,1); transform-origin: 12px 12px; }
+.theme-toggle .is-moon .sun, .theme-toggle .is-sun .moon { opacity: 0; transform: rotate(-60deg) scale(.4); }
+.theme-toggle .is-moon .moon, .theme-toggle .is-sun .sun { opacity: 1; transform: none; }

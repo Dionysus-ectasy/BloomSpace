@@ -1,54 +1,24 @@
-/* Extra styles for the new password, Google and message UI.
-   Colours match the existing purple auth pages. */
-
-.auth-msg {
-  margin: 12px 0;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.auth-msg-error { color: #dc2626; }
-.auth-msg-ok { color: #15803d; }
+/* Messages, password toggle, "or" divider and helper text */
+.auth-msg { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; animation: msg-in .3s var(--ease) both; }
+.auth-msg-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.auth-msg-ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(-6px); } }
 
 .pass-wrap { position: relative; }
-.pass-wrap input { padding-right: 62px; }
+.pass-wrap input { padding-right: 72px !important; }
 .pass-toggle {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: var(--purple, #5b4bc4);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--accent); font: 600 13px var(--font-body);
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
 }
+.pass-toggle:hover { background: var(--accent-soft); }
 
-.auth-or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 18px 0 14px;
-  color: #9ca3af;
-  font-size: 13px;
-}
-.auth-or::before,
-.auth-or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e5e7eb;
-}
+.auth-or { display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; color: var(--mute); font-size: 13px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-.auth-hint {
-  margin: 10px 0 0;
-  text-align: center;
-  font-size: 12.5px;
-  color: #6b7280;
-}
-
-.link-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-@media (max-width: 480px) {
-  .code-input { width: 42px; height: 52px; }
-}
+.auth-hint { margin: 12px 0 0; text-align: center; font-size: 12.5px; color: var(--mute); }
+.auth-center { text-align: center; margin: 8px 0 0; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--accent); font: 600 14px var(--font-body); cursor: pointer; text-underline-offset: 3px; }
+.link-btn:hover:not(:disabled) { text-decoration: underline; }
+.link-btn:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 480px) { .code-input { max-width: 46px; } }

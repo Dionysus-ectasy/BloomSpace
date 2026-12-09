@@ -1,57 +1,53 @@
 .stage { position: relative; min-width: 0; }
 .network { width: 100%; height: auto; display: block; overflow: visible; }
+
+/* One orchestrated entrance: spokes draw out, then the nodes pop in. */
 .ln {
-  stroke: var(--c);
-  stroke-width: 2.5;
-  opacity: .4;
-  transition: opacity .2s, stroke-width .2s, filter .2s;
-  stroke-linecap: round;
+  stroke: var(--c); stroke-width: 2.5; opacity: .45; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: opacity .25s, stroke-width .25s, filter .25s;
+  animation: draw .9s var(--ease) both;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.09s);
 }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
 .nb {
-  transition: transform .22s cubic-bezier(.3,1.5,.5,1);
-  transform-box: fill-box;
-  transform-origin: center;
+  transition: transform .35s cubic-bezier(.3,1.5,.5,1);
+  transform-box: fill-box; transform-origin: center;
 }
-.nd { fill: var(--bg); stroke: var(--c); stroke-width: 2.5; }
-.ic {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.network-node .nb, .network-node .lb {
+  animation: pop .6s var(--ease) both;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.09s);
 }
-.lb {
-  fill: var(--mute);
-  font: 500 15px Inter, sans-serif;
-  text-anchor: middle;
-  transition: fill .2s;
-}
-.lb rect {
-  fill: var(--panel);
-  stroke: var(--c);
-  stroke-opacity: .55;
-  stroke-width: 1.5;
-}
-.lb text { fill: var(--ink); font: 500 15px Inter, sans-serif; text-anchor: middle; }
-.network-node { cursor: pointer; outline: none; transition: opacity .2s; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; } }
+
+.nd { fill: var(--panel); stroke: var(--c); stroke-width: 2.5; }
+.ic { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.lb { font: 600 15px var(--font-body); text-anchor: middle; transition: opacity .2s; transform-box: fill-box; transform-origin: center; }
+.lb rect { fill: var(--panel); stroke: var(--c); stroke-opacity: .5; stroke-width: 1.5; }
+.lb text { fill: var(--ink); font: 600 15px var(--font-body); text-anchor: middle; }
+
+.network-node { cursor: pointer; outline: none; transition: opacity .25s; }
+.network-node:focus-visible .nd { stroke-width: 4; }
 .network-node.on .ln { opacity: 1; stroke-width: 5; filter: drop-shadow(0 0 7px var(--c)); }
-.network-node.on .nb { transform: scale(1.35); }
+.network-node.on .nb { transform: scale(1.3); }
 .network-node.on .nd { filter: drop-shadow(0 0 10px var(--c)); }
-.network-node.on .lb { fill: var(--ink); }
 .network-node.on .lb rect { stroke-opacity: 1; stroke-width: 3; filter: drop-shadow(0 0 8px var(--c)); }
-.network.has-on .network-node:not(.on) { opacity: .3; }
-.cap { min-height: 92px; text-align: center; margin-top: 6px; }
-.cap b { font: 700 20px "Space Grotesk", sans-serif; }
-.cap p { margin: 2px auto 4px; color: var(--mute); max-width: 46ch; }
-.cap a { font-weight: 500; }
-/* The big "i" in the middle is a button: glow, and show it is clickable */
+.network.has-on .network-node:not(.on) { opacity: .28; }
+
+.cap { min-height: 96px; text-align: center; margin-top: 8px; }
+.cap b { font: 700 21px var(--font-display); }
+.cap p { margin: 4px auto 6px; color: var(--mute); max-width: 46ch; }
+.cap a { font-weight: 600; color: var(--accent); text-underline-offset: 3px; }
+
+/* The big "i" in the middle is the entry point: a slow pulse says "click me" */
 .network-logo { cursor: pointer; outline: none; }
 .network-logo .logo-ring {
-  filter: drop-shadow(0 0 16px #5b5ef066);
-  transition: filter .2s, stroke-opacity .2s;
+  filter: drop-shadow(0 0 16px var(--accent-soft));
+  transition: filter .25s, stroke-opacity .25s;
+  animation: hub 3.6s ease-in-out 1.6s infinite;
 }
+@keyframes hub { 50% { filter: drop-shadow(0 0 26px var(--accent)); stroke-opacity: .9; } }
 .network-logo:hover .logo-ring,
-.network-logo:focus-visible .logo-ring {
-  filter: drop-shadow(0 0 24px #5b5ef0);
-  stroke-opacity: 1;
-}
+.network-logo:focus-visible .logo-ring { filter: drop-shadow(0 0 28px var(--accent)); stroke-opacity: 1; animation: none; }

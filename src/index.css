@@ -1,21 +1,18 @@
-:root {
-  --bg: #050f19;
-  --ink: #eef2fa;
-  --mute: #9aa6bd;
-  --line: #26324a;
-  --panel: #0d1626;
-  font-family: Inter, system-ui, sans-serif;
-  color-scheme: dark;
-  color: var(--ink);
-  background: var(--bg);
-  box-sizing: border-box;
-}
-*, *::before, *::after { box-sizing: inherit; }
+/* Base reset only. Colours, fonts and light/dark mode live in styles/theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* The little stars are part of the space identity: dark mode only. */
+:root[data-theme="dark"] body {
   background:
     radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent),
     radial-gradient(1px 1px at 78% 8%, #fff6 50%, transparent),
@@ -23,12 +20,8 @@ body {
     radial-gradient(1px 1px at 30% 88%, #fff6 50%, transparent),
     radial-gradient(1px 1px at 55% 40%, #fff4 50%, transparent),
     var(--bg);
-  color: var(--ink);
-  font: 400 17px/1.6 Inter, system-ui, sans-serif;
 }
+
 a { color: inherit; }
 button, input, select { font: inherit; }
 [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
-}
