@@ -77,7 +77,7 @@ export const tracks = {
       "KPI definitions: completion rate, pass rate, on-time submissions and more",
       "Messy practice datasets, with answer keys, for intern tasks",
     ],
-    people: ["Name to be added", "Name to be added"],
+    people: ["Edith Jumbo", "Gloria", "Kelvin"],
     sections: [
       [
         "Why this track exists",
@@ -137,7 +137,7 @@ export const tracks = {
       "Wireframes, hi-fi screens and a clickable prototype",
       "Locked, empty and waiting states that tell students what to do next",
     ],
-    people: ["Name to be added", "Name to be added"],
+    people: ["Soprinye Jamaica", "Tamunomiepiri-ibi Peniel"],
     sections: [
       [
         "Why this track exists",
@@ -198,7 +198,7 @@ export const tracks = {
       "Weekly tasks, submissions, review scores and reliability",
       "An API contract the frontend can build against",
     ],
-    people: ["Name to be added", "Name to be added"],
+    people: ["Rhema Pollyn", "Joseph Hart"],
     sections: [
       [
         "Why this track exists",

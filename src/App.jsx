@@ -18,12 +18,31 @@ import Resources from "./pages/Resources.jsx";
 import Community from "./pages/Community.jsx";
 import Messages from "./pages/Messages.jsx";
 import Profile from "./pages/Profile.jsx";
+import TrackOverview from "./pages/TrackOverview.jsx";
+import Momoh from "./pages/Momoh.jsx";
+import Prosper from "./pages/prosper.jsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import { warmUpServer } from "./lib/api";
 
 
 
 
 function AppContent() {
   const [hash, setHash] = useState(window.location.hash.slice(1) || "");
+  const [waking, setWaking] = useState(false);
+
+  // Wake the server early, and show a short notice if it is slow to answer
+  useEffect(() => {
+    warmUpServer();
+    const onWaking = () => setWaking(true);
+    const onAwake = () => setWaking(false);
+    window.addEventListener("bloom:waking", onWaking);
+    window.addEventListener("bloom:awake", onAwake);
+    return () => {
+      window.removeEventListener("bloom:waking", onWaking);
+      window.removeEventListener("bloom:awake", onAwake);
+    };
+  }, []);
 
   useEffect(() => {
     const updatePage = () => {
@@ -36,6 +55,35 @@ function AppContent() {
     return () => window.removeEventListener("hashchange", updatePage);
   }, []);
 
+  const page = pickPage(hash);
+
+  return (
+    <>
+      {waking && (
+        <div
+          role="status"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            zIndex: 9999,
+            padding: "8px 12px",
+            textAlign: "center",
+            fontSize: 13,
+            background: "#fef3c7",
+            color: "#92400e",
+          }}
+        >
+          Waking up the server. The first request can take up to a minute, thanks for waiting.
+        </div>
+      )}
+      {page}
+    </>
+  );
+}
+
+function pickPage(hash) {
   const lowerHash = hash.toLowerCase();
   const cleanHash = lowerHash.split("?")[0];
 
@@ -60,6 +108,7 @@ function AppContent() {
 
   // ===== CORRECTED: All 3 legal pages =====
  
+  if (cleanHash === "brand") return <Momoh />;
   if (cleanHash === "prosper") return <Prosper />;
   if (cleanHash === "privacy") return <PrivacyPolicy />;
 
@@ -71,9 +120,10 @@ function AppContent() {
     return <LearningWorkspace />;
   }
 
-  // Old track pages like #program-coordinator still work
-  if (tracks[hash] || tracks[cleanHash]) {
-    return <TrackPage trackKey={tracks[hash] ? hash : cleanHash} />;
+  // Public track pages: #cyber, #data, #design, #back, #front, #bloom
+  // (the logged-in task page lives at #trackpage)
+  if (tracks[cleanHash]) {
+    return <TrackOverview trackKey={cleanHash} />;
   }
 
   if (cleanHash === "rating") {

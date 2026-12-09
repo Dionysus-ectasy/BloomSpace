@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { tracks } from "../data/tracks.js";
-import MomohImage from "../images/MOMOH.jpeg";
+import LogoImage from "../images/intern-net-logo.jpg";
+import { isLoggedIn } from "../lib/session";
+import TrackIcon from "./TrackIcon.jsx";
 import "./NetworkDiagram.css";
 
 const CX = 320;
@@ -14,40 +16,10 @@ function point(angle, radius) {
   ];
 }
 
-function TrackIcon({ type }) {
-  if (type === "shield")
-    return <path d="M0-14L12-9V0C12 8 6 13 0 15C-6 13-12 8-12 0V-9Z" />;
-
-  if (type === "chart")
-    return <path d="M-10 10V0M-3 10V-8M4 10V-3M11 10V-12" />;
-
-  if (type === "diamond")
-    return (
-      <>
-        <path d="M0-14L10 0L0 14L-10 0Z" />
-        <circle r="3" />
-      </>
-    );
-
-  if (type === "database")
-    return (
-      <>
-        <ellipse cy="-9" rx="11" ry="4" />
-        <path d="M-11-9V9C-11 13 11 13 11 9V-9M-11 0C-11 4 11 4 11 0" />
-      </>
-    );
-
-  if (type === "code")
-    return <path d="M-6-9L-14 0L-6 9M6-9L14 0L6 9M3-12L-3 12" />;
-
-  return (
-    <>
-      <circle cy="-7" r="6" />
-      <circle cy="7" r="6" />
-      <circle cx="-7" r="6" />
-      <circle cx="7" r="6" />
-    </>
-  );
+// The big "i" in the middle: new visitors go to sign up / log in,
+// people who are already logged in go to their dashboard.
+function openApp() {
+  window.location.hash = isLoggedIn() ? "dashboard" : "signup";
 }
 
 export default function NetworkDiagram() {
@@ -150,24 +122,24 @@ export default function NetworkDiagram() {
           );
         })}
 
-        {/* CLICKABLE CENTER IMAGE - GO TO momoh.jsx */}
+        {/* THE BIG "i": click it to sign up or log in */}
         <g
           className="network-logo"
-          style={{ cursor: "pointer" }}
           role="link"
           tabIndex="0"
-          aria-label="Open Momoh page"
-          onClick={() => {
-            window.location.hash = "momoh";
-          }}
+          aria-label="Sign up or log in"
+          onClick={openApp}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              window.location.hash = "momoh";
+              openApp();
             }
           }}
         >
+          <title>Sign up or log in</title>
+
           <circle
+            className="logo-ring"
             cx={CX}
             cy={CY}
             r="100"
@@ -178,12 +150,11 @@ export default function NetworkDiagram() {
           />
 
           <image
-            href={MomohImage}
-            x={CX - 90}
-            y={CY - 90}
-            width="180"
-            height="180"
-            preserveAspectRatio="xMidYMid slice"
+            href={LogoImage}
+            x={CX - 94}
+            y={CY - 94}
+            width="188"
+            height="188"
             clipPath="url(#logoClip)"
           />
         </g>

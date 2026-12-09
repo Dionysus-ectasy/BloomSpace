@@ -1,15 +1,43 @@
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { api } from "../lib/api";
+import { saveToken, saveUser } from "../lib/session";
+import GoogleButton from "../components/GoogleButton.jsx";
+import { GOOGLE_ENABLED } from "../lib/google";
 import "./Login.css";
+import "./AuthExtras.css";
 
-export default function Login({ onSwitchToSignup, onLoginSuccess }) {
+export default function Login({ onSwitchToSignup, onLoginSuccess, onNeedVerification }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [inviteCode, setInviteCode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Shared by password login and Google login
+  const finishLogin = (data, typedEmail = "") => {
+    const loggedInUser = data.user || {};
+    const userEmail = loggedInUser.email || typedEmail;
+    const nameFromEmail = (userEmail || "").split("@")[0];
+
+    const cleanName =
+      loggedInUser.fullName ||
+      loggedInUser.name ||
+      nameFromEmail.replace(/[^a-zA-Z0-9]+/g, " ").trim() ||
+      "User";
+
+    const userData = saveUser(loggedInUser, {
+      fullName: cleanName,
+      name: cleanName,
+      email: userEmail,
+      trackTitle: loggedInUser.trackTitle || "Program Coordinator",
+    });
+
+    saveToken(data);
+
+    if (onLoginSuccess) onLoginSuccess(userData);
+    else window.location.hash = "dashboard";
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -23,7 +51,7 @@ export default function Login({ onSwitchToSignup, onLoginSuccess }) {
     setError("");
 
     try {
-      const data = await api("/auth/login", {
+      const response = await api("/auth/login", {
         method: "POST",
         body: JSON.stringify({
           email: email.trim(),
@@ -32,45 +60,40 @@ export default function Login({ onSwitchToSignup, onLoginSuccess }) {
         }),
       });
 
-      const loggedInUser = data.user || {};
-
-      const nameFromEmail = email.split("@")[0];
-
-      const cleanName =
-        loggedInUser.fullName ||
-        loggedInUser.name ||
-        nameFromEmail.replace(/[^a-zA-Z0-9]+/g, " ").trim() ||
-        "User";
-
-      const userData = {
-        ...loggedInUser,
-        fullName: cleanName,
-        name: cleanName,
-        email: loggedInUser.email || email.trim(),
-        trackTitle: loggedInUser.trackTitle || "Program Coordinator",
-      };
-
-      // Save user information
-      localStorage.setItem("bloomUser", JSON.stringify(userData));
-      localStorage.setItem("bloomLoggedIn", "true");
-
-      // Save authentication token
-      const token = data.token || data.accessToken;
-
-      if (token) {
-        localStorage.setItem("bloomToken", token);
-      }
-
-      // Redirect to dashboard
-      if (onLoginSuccess) {
-        onLoginSuccess(userData);
-      } else {
-        window.location.hash = "dashboard";
-      }
-
+      finishLogin(response.data || response, email.trim());
     } catch (err) {
-      console.error("Login error:", err);
       setError(err.message || "Login failed. Please check your details.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogle = async (credential) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await api("/auth/google", {
+        method: "POST",
+        body: JSON.stringify({ credential, mode: "login" }),
+      });
+
+      const data = response.data || response;
+
+      // Account exists but the email was never verified: go to the code step.
+      if (data.needsVerification) {
+        const pendingEmail = data.user?.email || data.email || "";
+        if (onNeedVerification && pendingEmail) {
+          onNeedVerification(pendingEmail);
+          return;
+        }
+        setError("Please verify your email first. Check your inbox for the code.");
+        return;
+      }
+
+      finishLogin(data);
+    } catch (err) {
+      setError(err.message || "Google sign-in failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -80,21 +103,15 @@ export default function Login({ onSwitchToSignup, onLoginSuccess }) {
     <div className="login-card">
       <h2 className="login-title">Welcome back</h2>
 
-      <p className="login-sub">
-        Your next step starts here. Sign in to your workspace.
-      </p>
+      <p className="login-sub">Your next step starts here. Sign in to your workspace.</p>
 
       {error && (
-        <p role="alert" style={{ color: "red", marginBottom: "12px" }}>
+        <p role="alert" className="auth-msg auth-msg-error">
           {error}
         </p>
       )}
 
-      <form
-        onSubmit={handleLogin}
-        className="login-form"
-        autoComplete="off"
-      >
+      <form onSubmit={handleLogin} className="login-form" autoComplete="off">
         <label className="login-label">EMAIL OR USERNAME</label>
 
         <input
@@ -140,14 +157,20 @@ export default function Login({ onSwitchToSignup, onLoginSuccess }) {
           required
         />
 
-        <button
-          type="submit"
-          className="login-btn"
-          disabled={loading}
-        >
+        <button type="submit" className="login-btn" disabled={loading}>
           {loading ? "Signing in..." : "Log in →"}
         </button>
       </form>
+
+      {GOOGLE_ENABLED && (
+        <>
+          <div className="auth-or">
+            <span>or</span>
+          </div>
+
+          <GoogleButton text="signin_with" locked={loading} onCredential={handleGoogle} />
+        </>
+      )}
 
       <p className="login-switch">
         No account yet?{" "}

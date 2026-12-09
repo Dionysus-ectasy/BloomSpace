@@ -44,3 +44,14 @@
 .cap b { font: 700 20px "Space Grotesk", sans-serif; }
 .cap p { margin: 2px auto 4px; color: var(--mute); max-width: 46ch; }
 .cap a { font-weight: 500; }
+/* The big "i" in the middle is a button: glow, and show it is clickable */
+.network-logo { cursor: pointer; outline: none; }
+.network-logo .logo-ring {
+  filter: drop-shadow(0 0 16px #5b5ef066);
+  transition: filter .2s, stroke-opacity .2s;
+}
+.network-logo:hover .logo-ring,
+.network-logo:focus-visible .logo-ring {
+  filter: drop-shadow(0 0 24px #5b5ef0);
+  stroke-opacity: 1;
+}

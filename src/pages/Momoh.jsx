@@ -6,28 +6,21 @@ import { api } from "../lib/api";
 
 export default function Momoh() {
   const [brand, setBrand] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
+  // The page shows the built-in brand text straight away.
+  // If the backend has a /brand endpoint, its answer replaces it quietly.
   useEffect(() => {
-    const fetchBrand = async () => {
-      try {
-        setLoading(true);
-        setError("");
+    let alive = true;
 
-        // Fetch brand guidelines from the backend
-        const response = await api("/brand");
+    api("/brand")
+      .then((response) => {
+        if (alive) setBrand(response.data || response);
+      })
+      .catch(() => {});
 
-        setBrand(response.data || response);
-      } catch (err) {
-        console.error("Brand API error:", err);
-        setError("Unable to load brand information.");
-      } finally {
-        setLoading(false);
-      }
+    return () => {
+      alive = false;
     };
-
-    fetchBrand();
   }, []);
 
   const brandData = brand || {
@@ -61,10 +54,6 @@ export default function Momoh() {
     ],
   };
 
-  if (loading) {
-    return <div className="momoh-page">Loading brand guidelines...</div>;
-  }
-
   return (
     <div className="momoh-page">
       {/* TOP BAR */}
@@ -74,8 +63,6 @@ export default function Momoh() {
           BLOOMSPACE - BRAND GUIDELINES
         </span>
       </header>
-
-      {error && <p>{error}</p>}
 
       {/* BRAND ESSENCE CARD */}
       <section className="essence-card">
