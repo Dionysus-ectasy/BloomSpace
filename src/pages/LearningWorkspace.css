@@ -1,0 +1,46 @@
+* { box-sizing: border-box; font-family: Inter, Arial, sans-serif; }
+body { margin: 0; background: #f4f2fb; }
+.ws-page { min-height: 100vh; background: #f4f2fb; color: #1a1a26; }
+.ws-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px 10px; background: #fff; gap: 20px; }
+.ws-logo { font-weight: 800; font-size: 17px; color: #5b4bc4; }
+.ws-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.ws-nav a { text-decoration: none; font-size: 11px; font-weight: 600; color: #6f6f80; }
+.ws-nav a.active { color: #5b4bc4; }
+.ws-top-right { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ws-avatar-t, .ws-avatar-m { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 12px; }
+.ws-avatar-t { background: #4a90e2; } .ws-avatar-m { background: #2ecc71; }
+.ws-percent { font-weight: 600; }
+.ws-dotted { border-top: 2px dotted #5b4bc4; margin-bottom: 20px; }
+.ws-main { max-width: 1100px; margin: 0 auto; padding: 0 28px 30px; }
+.ws-title-card { background: #fff; border: 1px solid #e8e6f5; border-radius: 12px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 14px; }
+.ws-title-card h1 { margin: 0 0 4px; font-size: 22px; }
+.ws-kicker { font-size: 10px; letter-spacing: 1px; font-weight: 700; color: #8a8a9a; margin: 0 0 6px; }
+.ws-sub { font-size: 12px; color: #6f6f80; margin: 0 0 14px; }
+.ws-progress-row { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: .5px; color: #8a8a9a; margin-bottom: 6px; }
+.ws-progress-bar { height: 6px; background: #eeeaff; border-radius: 99px; overflow: hidden; }
+.ws-progress-fill { height: 100%; background: #5b4bc4; transition: width .3s; }
+.ws-switch { background: #fff; border: 1px solid #e6e4f0; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ws-tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.ws-tab { background: #fff; border: 1px solid #e8e6f5; padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.ws-tab.active { background: #5b4bc4; color: #fff; border-color: #5b4bc4; }
+.ws-content-row { display: flex; gap: 14px; align-items: flex-start; }
+.ws-left { flex: 0 0 260px; background: #fff; border: 1px solid #e8e6f5; border-radius: 12px; padding: 18px; }
+.ws-left h3 { margin: 0 0 4px; font-size: 16px; }
+.ws-left-kicker { font-size: 9px; letter-spacing: 1px; font-weight: 700; color: #8a8a9a; margin: 0 0 8px; }
+.ws-left-sub { font-size: 12px; color: #6f6f80; margin: 0 0 14px; line-height: 1.5; }
+.ws-lesson { width: 100%; text-align: left; background: #fff; border: 1px solid #eee; padding: 10px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; margin-bottom: 8px; cursor: pointer; }
+.ws-lesson.active { border-color: #5b4bc4; background: #f4f2ff; color: #5b4bc4; }
+.ws-status-btn { width: 100%; background: #fff; border: 1px solid #eee; padding: 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.ws-right { flex: 1; background: #fff; border: 1px solid #e8e6f5; border-radius: 12px; padding: 20px; }
+.ws-right-kicker { font-size: 9px; letter-spacing: 1px; font-weight: 700; color: #8a8a9a; margin: 0 0 8px; }
+.ws-right h2 { margin: 0 0 14px; font-size: 18px; }
+.ws-core-box { background: #f0edff; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+.ws-core-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #5b4bc4; margin: 0 0 6px; }
+.ws-core-text { font-size: 12px; color: #333; line-height: 1.6; margin: 0; }
+.ws-section-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #8a8a9a; margin: 14px 0 8px; }
+.ws-note { border: 1px solid #eee; border-radius: 8px; padding: 11px 12px; font-size: 12px; margin-bottom: 8px; }
+.ws-practice { font-size: 12px; color: #6f6f80; line-height: 1.6; margin: 0 0 8px; }
+.ws-current-lesson { font-size: 11px; color: #5b4bc4; margin: 0 0 14px; }
+.ws-complete-btn { width: 100%; background: #5b4bc4; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ws-complete-btn.done { background: #2ecc71; }
+@media (max-width: 750px) { .ws-content-row { flex-direction: column; } .ws-left { flex: 1; width: 100%; } .ws-header { flex-direction: column; align-items: flex-start; } .ws-title-card { flex-direction: column; } }

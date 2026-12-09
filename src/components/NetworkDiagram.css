@@ -1,0 +1,46 @@
+.stage { position: relative; min-width: 0; }
+.network { width: 100%; height: auto; display: block; overflow: visible; }
+.ln {
+  stroke: var(--c);
+  stroke-width: 2.5;
+  opacity: .4;
+  transition: opacity .2s, stroke-width .2s, filter .2s;
+  stroke-linecap: round;
+}
+.nb {
+  transition: transform .22s cubic-bezier(.3,1.5,.5,1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nd { fill: var(--bg); stroke: var(--c); stroke-width: 2.5; }
+.ic {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lb {
+  fill: var(--mute);
+  font: 500 15px Inter, sans-serif;
+  text-anchor: middle;
+  transition: fill .2s;
+}
+.lb rect {
+  fill: var(--panel);
+  stroke: var(--c);
+  stroke-opacity: .55;
+  stroke-width: 1.5;
+}
+.lb text { fill: var(--ink); font: 500 15px Inter, sans-serif; text-anchor: middle; }
+.network-node { cursor: pointer; outline: none; transition: opacity .2s; }
+.network-node.on .ln { opacity: 1; stroke-width: 5; filter: drop-shadow(0 0 7px var(--c)); }
+.network-node.on .nb { transform: scale(1.35); }
+.network-node.on .nd { filter: drop-shadow(0 0 10px var(--c)); }
+.network-node.on .lb { fill: var(--ink); }
+.network-node.on .lb rect { stroke-opacity: 1; stroke-width: 3; filter: drop-shadow(0 0 8px var(--c)); }
+.network.has-on .network-node:not(.on) { opacity: .3; }
+.cap { min-height: 92px; text-align: center; margin-top: 6px; }
+.cap b { font: 700 20px "Space Grotesk", sans-serif; }
+.cap p { margin: 2px auto 4px; color: var(--mute); max-width: 46ch; }
+.cap a { font-weight: 500; }

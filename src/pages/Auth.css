@@ -1,0 +1,41 @@
+.auth-page {
+  min-height: 100vh;
+  background: #f6f4ff;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  font-family: Inter, Arial, sans-serif;
+  box-sizing: border-box;
+}
+.auth-wrap { width: 100%; max-width: 460px; }
+.auth-logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #5b4bc4;
+  margin-bottom: 24px;
+}
+
+/* THE ONLY TAB - 1 TIME */
+.auth-tabs {
+  display: flex;
+  background: #e9e4ff;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.auth-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6f6f80;
+  cursor: pointer;
+}
+.auth-tabs button.active {
+  background: #fff;
+  color: #1a1a26;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}

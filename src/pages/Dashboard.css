@@ -1,0 +1,322 @@
+* {
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f2fb;
+}
+
+.dash-page {
+  min-height: 100vh;
+  background: #f4f2fb;
+  color: #1a1a26;
+}
+
+/* ===== HEADER ===== */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px 10px;
+  background: #fff;
+  gap: 20px;
+}
+
+.dash-logo {
+  font-weight: 800;
+  font-size: 17px;
+  color: #5b4bc4;
+  white-space: nowrap;
+}
+
+.dash-nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-nav a {
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6f6f80;
+}
+
+.dash-nav a.active {
+  color: #5b4bc4;
+}
+
+.dash-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: #f1effa;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #5b4bc4;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.top-percent {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.dash-dotted-line {
+  border-top: 2px dotted #5b4bc4;
+  margin: 0 0 20px;
+}
+
+/* ===== MAIN ===== */
+.dash-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px 30px;
+}
+
+/* ===== WELCOME ===== */
+.welcome-card {
+  background: #fff;
+  border: 1px solid #e8e6f5;
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.welcome-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 6px;
+}
+
+.welcome-name {
+  font-size: 24px;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.welcome-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0 0 14px;
+}
+
+.welcome-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.welcome-pills span {
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #e6e4f0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+}
+
+.edit-btn {
+  background: #fff;
+  border: 1px solid #e6e4f0;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== STATS ===== */
+.stats-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-big {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e8e6f5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 10px;
+}
+
+.stat-big-num {
+  font-size: 36px;
+  color: #5b4bc4;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.stat-big-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0;
+}
+
+.stat-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-small {
+  background: #fff;
+  border: 1px solid #e8e6f5;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.stat-small h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+/* ===== PATHWAY ===== */
+.section-title {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 10px;
+}
+
+.pathway-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pathway-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e8e6f5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.pathway-small {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 10px;
+}
+
+.pathway-card h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.pathway-desc {
+  font-size: 12px;
+  color: #6f6f80;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.pathway-btn {
+  width: 100%;
+  background: #5b4bc4;
+  color: #fff;
+  border: none;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pathway-btn:hover {
+  background: #4a3db0;
+}
+
+/* ===== BOTTOM ===== */
+.bottom-row {
+  display: flex;
+  gap: 14px;
+}
+
+.bottom-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e8e6f5;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.bottom-text {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0;
+}
+.welcome-email {
+  font-size: 12px;
+  color: #5b4bc4;
+  margin: -8px 0 12px;
+  font-weight: 600;
+}
+.logout-btn {
+  background: #f1effa;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+}
+
+@media (max-width: 750px) {
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stats-row,
+  .pathway-row,
+  .bottom-row {
+    flex-direction: column;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dash-main {
+    padding: 0 14px 20px;
+  }
+}

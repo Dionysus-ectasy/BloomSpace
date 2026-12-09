@@ -1,0 +1,47 @@
+.waitlist-content {
+  max-width: 720px;
+}
+.waitlist-content .bar {
+  height: 4px;
+  width: 72px;
+  border-radius: 2px;
+  background: #5b5ef0;
+  box-shadow: 0 0 14px #5b5ef0;
+}
+.waitlist-content h1 {
+  font:
+    700 clamp(34px, 5vw, 52px)/1.05 "Space Grotesk",
+    sans-serif;
+  margin: 14px 0 12px;
+  letter-spacing: -0.02em;
+}
+.waitlist-content p {
+  color: var(--mute);
+}
+.waitlist-content form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.waitlist-content label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+.waitlist-content input,
+.waitlist-content select {
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 48px;
+}
+.waitlist-content input:focus-visible,
+.waitlist-content select:focus-visible {
+  outline: 3px solid #5b5ef0;
+}
+.waitlist-content button {
+  width: fit-content;
+}

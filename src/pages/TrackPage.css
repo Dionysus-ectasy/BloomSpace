@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f4ff;
+}
+
+.task-page {
+  min-height: 100vh;
+  background: #f6f4ff;
+  color: #1a1a26;
+}
+
+/* ===== HEADER - like your screenshot ===== */
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 32px 12px;
+  background: #ffffff;
+}
+
+.task-logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: #5b4bc4;
+  white-space: nowrap;
+}
+
+.task-nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.task-nav a {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6f6f80;
+}
+
+.task-nav a:hover {
+  color: #5b4bc4;
+}
+
+.task-top-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.task-rating-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-signout-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Dotted purple line under header - like screenshot */
+.task-dotted {
+  border-top: 2px dotted #7c6cf0;
+  margin: 0 0 22px 0;
+}
+
+/* ===== MAIN ===== */
+.task-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px 32px;
+}
+
+/* ===== TOP CARD ===== */
+.task-detail-card {
+  background: #ffffff;
+  border: 1.5px dashed #a5a8f0;
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+  margin-bottom: 16px;
+}
+
+.task-back {
+  background: none;
+  border: none;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #9a9aab;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.task-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.task-pill {
+  background: #ffffff;
+  border: 1px solid #e6e4f0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333344;
+}
+
+.task-detail-card h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #1a1a26;
+}
+
+.task-detail-sub {
+  font-size: 12.5px;
+  color: #6f6f80;
+  margin: 0 0 18px;
+}
+
+/* ===== TASK WINDOW - purple box like screenshot ===== */
+.task-window-box {
+  background: #eeeaff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.task-window-label {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 4px;
+}
+
+.task-timer {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  color: #1a1a26;
+  letter-spacing: 0.3px;
+}
+
+.task-expired {
+  font-size: 11px;
+  color: #ff4757;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.task-window-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-window-btn {
+  background: #ffffff;
+  border: 1px solid #e6e4f0;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333344;
+}
+
+/* ===== DELIVERABLES CARD ===== */
+.task-deliver-card {
+  background: #ffffff;
+  border: 1.5px dashed #a5a8f0;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.task-deliver-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #8a8a9a;
+  margin-bottom: 8px;
+}
+
+.task-deliver-kicker {
+  margin: 0;
+}
+
+.task-deliver-bar {
+  height: 6px;
+  background: #eeeaff;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.task-deliver-fill {
+  height: 100%;
+  background: #5b4bc4;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.task-deliver-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0 0 16px;
+}
+
+/* Each deliverable row - like screenshot */
+.deliver-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+
+.deliver-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #1a1a26;
+}
+
+.deliver-desc {
+  font-size: 11px;
+  color: #6f6f80;
+  margin: 0;
+}
+
+.deliver-btn {
+  background: #5b4bc4;
+  color: #ffffff;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.deliver-btn.done {
+  background: #2ecc71;
+}
+
+.deliver-btn.white-btn {
+  background: #ffffff;
+  color: #333344;
+  border: 1px solid #e6e4f0;
+}
+
+.deliver-link-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.deliver-input {
+  border: 1px solid #e6e4f0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 11px;
+  width: 160px;
+  outline: none;
+}
+
+.deliver-input:focus {
+  border-color: #5b4bc4;
+}
+
+/* Bottom */
+.deliver-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #8a8a9a;
+}
+
+.submit-review-btn {
+  background: #cccccc;
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-review-btn.active {
+  background: #5b4bc4;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 760px) {
+  .task-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px 10px;
+  }
+  .task-main {
+    padding: 0 14px 24px;
+  }
+  .task-detail-card,
+  .task-deliver-card {
+    padding: 16px;
+  }
+  .deliver-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .deliver-btn {
+    width: 100%;
+  }
+  .deliver-link-row {
+    width: 100%;
+  }
+  .deliver-input {
+    flex: 1;
+    width: auto;
+  }
+  .deliver-bottom {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+}

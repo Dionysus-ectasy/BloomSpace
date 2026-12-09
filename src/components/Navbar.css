@@ -1,0 +1,18 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 18px "Space Grotesk", sans-serif;
+  margin-bottom: 24px;
+}
+.top i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5b5ef0;
+  box-shadow: 0 0 12px #5b5ef0;
+}
+.top a {
+  color: inherit;
+  text-decoration: none;
+}

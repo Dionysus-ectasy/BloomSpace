@@ -1,0 +1,124 @@
+.momoh-page {
+  background: #fff;
+  min-height: 100vh;
+  padding: 0 32px 48px;
+  font-family: Inter, Arial, sans-serif;
+  color: #1a1a26;
+  box-sizing: border-box;
+}
+.momoh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+.momoh-logo {
+  font-size: 20px;
+  font-weight: 800;
+}
+.momoh-top-right {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #8a8a9a;
+}
+
+.essence-card {
+  display: flex;
+  border: 2px solid #1e90ff;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 22px;
+}
+.essence-left {
+  flex: 1;
+  padding: 32px;
+}
+.essence-right {
+  flex: 1;
+}
+.essence-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.essence-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  color: #5b4bc4;
+  letter-spacing: 1px;
+}
+.essence-left h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin: 8px 0 28px;
+  letter-spacing: -0.5px;
+}
+.essence-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #5b4bc4;
+  margin: 24px 0 8px;
+}
+.essence-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin: 0;
+  max-width: 520px;
+}
+.essence-promise {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.principles {
+  margin-top: 36px;
+}
+.principles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 18px;
+}
+.principles-grid > div {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+.principles-grid h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.principles-grid p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .momoh-page {
+    padding: 0 16px 32px;
+  }
+  .essence-card {
+    flex-direction: column;
+  }
+  .essence-left {
+    padding: 22px;
+  }
+  .essence-left h1 {
+    font-size: 28px;
+  }
+  .principles-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .momoh-top-right {
+    display: none;
+  }
+}

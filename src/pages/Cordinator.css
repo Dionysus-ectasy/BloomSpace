@@ -1,0 +1,339 @@
+/* ===== PAGE ===== */
+.intern-page {
+  min-height: 100vh;
+  background: #f4f2fb;
+  color: #1a1a26;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.intern-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 28px 40px;
+}
+
+/* ===== TITLE CARD ===== */
+.intern-title-card {
+  background: #ffffff;
+  border: 1px solid #e8e6f5;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(91, 75, 196, 0.05);
+}
+.intern-kicker {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 6px;
+}
+.intern-title-card h1 {
+  margin: 0 0 4px;
+  font-size: 23px;
+  font-weight: 800;
+}
+.intern-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0 0 16px;
+}
+.intern-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #8a8a9a;
+  margin-bottom: 6px;
+}
+.intern-progress-bar {
+  height: 6px;
+  background: #eeeaff;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.intern-progress-fill {
+  height: 100%;
+  background: #5b4bc4;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.back-btn {
+  background: #fff;
+  border: 1px solid #e6e4f0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #1a1a26;
+}
+.back-btn:hover {
+  border-color: #5b4bc4;
+  color: #5b4bc4;
+}
+
+/* ===== CYCLE SWITCHER - 3 / 6 / 9 / 12 ===== */
+.cycle-switcher {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.cycle-chip {
+  background: #ffffff;
+  border: 1px solid #e6e4f0;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+}
+.cycle-chip:hover {
+  border-color: #5b4bc4;
+}
+.cycle-chip.active {
+  background: #5b4bc4;
+  border-color: #5b4bc4;
+  color: #ffffff;
+}
+
+/* ===== TIMELINE CARD ===== */
+.timeline-card {
+  background: #ffffff;
+  border: 1px solid #e8e6f5;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(91, 75, 196, 0.05);
+}
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.timeline-kicker {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 6px;
+}
+.timeline-top h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.timeline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.verify-btn {
+  background: #fff7e6;
+  border: 1px solid #f5d78a;
+  color: #8a6d1a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: default;
+}
+.reset-btn {
+  background: #ffffff;
+  border: 1px solid #e6e4f0;
+  color: #ff4757;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reset-btn:hover {
+  border-color: #ff4757;
+}
+.timeline-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 12px 0 18px;
+}
+.cycle-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 8px;
+}
+
+/* Cycle position bar - this name clash with Internship.css, so we scope am */
+.timeline-card .cycle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.timeline-card .cycle-row span {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 32px;
+}
+.cycle-bar {
+  flex: 1;
+  height: 8px;
+  background: #eeeaff;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.cycle-fill {
+  height: 100%;
+  background: #5b4bc4;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.cycle-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.cycle-labels span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #8a8a9a;
+}
+
+/* ===== TASKS ===== */
+.tasks-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.task-card {
+  background: #ffffff;
+  border: 1px solid #e8e6f5;
+  border-radius: 14px;
+  padding: 18px 20px 14px;
+  box-shadow: 0 2px 10px rgba(91, 75, 196, 0.05);
+  position: relative;
+}
+.task-card.locked {
+  opacity: 0.65;
+  background: #fafaff;
+}
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.task-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.task-pill {
+  background: #f4f2fb;
+  border: 1px solid #e8e6f5;
+  padding: 5px 9px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #555;
+}
+.task-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.task-body h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.task-desc {
+  font-size: 12px;
+  color: #6f6f80;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 600px;
+}
+.task-btn {
+  background: #5b4bc4;
+  color: #ffffff;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.task-btn:hover {
+  background: #4a3db0;
+}
+.task-btn.start-btn {
+  background: #000000;
+}
+.task-btn.start-btn:hover {
+  background: #333333;
+}
+.task-btn.done-btn {
+  background: #2ecc71;
+  cursor: default;
+}
+.task-btn.locked-btn {
+  background: #eeeeee;
+  color: #999999;
+  cursor: not-allowed;
+}
+.task-progress-bar {
+  height: 4px;
+  background: #eeeaff;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+.task-progress-fill {
+  height: 100%;
+  background: #5b4bc4;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.task-percent {
+  position: absolute;
+  right: 20px;
+  bottom: 28px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a8a9a;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 700px) {
+  .intern-main {
+    padding: 14px 14px 30px;
+  }
+  .intern-title-card {
+    flex-direction: column;
+  }
+  .task-body {
+    flex-direction: column;
+  }
+  .task-btn {
+    width: 100%;
+  }
+  .task-percent {
+    display: none;
+  }
+}

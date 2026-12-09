@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f6f4ff;
+}
+.res-page {
+  min-height: 100vh;
+  background: #f6f4ff;
+  color: #1a1a26;
+}
+.res-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 32px 12px;
+  background: #fff;
+}
+.res-logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: #5b4bc4;
+  white-space: nowrap;
+}
+.res-nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.res-nav a {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6f6f80;
+}
+.res-nav a.active {
+  color: #5b4bc4;
+  font-weight: 800;
+}
+.res-top-right {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.res-rating-btn,
+.res-signout-btn {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.res-dotted {
+  border-top: 2px dotted #7c6cf0;
+  margin: 0 0 22px 0;
+}
+.res-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px 32px;
+}
+
+.res-top-card {
+  background: #fff;
+  border: 1.5px dashed #a5a8f0;
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+  margin-bottom: 16px;
+}
+.res-kicker {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  color: #8a8a9a;
+  margin: 0 0 6px;
+}
+.res-top-card h1 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.res-sub {
+  font-size: 12px;
+  color: #6f6f80;
+  margin: 0 0 14px;
+}
+.res-pills {
+  display: flex;
+  gap: 8px;
+}
+.res-pills span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #fff;
+}
+
+.res-tabs {
+  display: flex;
+  gap: 8px;
+  background: #f0eeff;
+  border: 1.5px dashed #a5a8f0;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+.res-tabs button {
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+}
+.res-tabs button.active {
+  background: #5b4bc4;
+  color: #fff;
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.res-card {
+  background: #fff;
+  border: 1.5px dashed #a5a8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.res-card-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.res-type {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #333;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.res-file {
+  font-size: 9px;
+  font-weight: 600;
+  color: #8a8a9a;
+  letter-spacing: 0.5px;
+}
+.res-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.res-desc {
+  font-size: 11px;
+  color: #8a8a9a;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+.res-download {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.res-download:hover {
+  border-color: #5b4bc4;
+  color: #5b4bc4;
+}
+
+@media (max-width: 760px) {
+  .res-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px 10px;
+  }
+  .res-main {
+    padding: 0 14px 24px;
+  }
+  .res-grid {
+    grid-template-columns: 1fr;
+  }
+}
